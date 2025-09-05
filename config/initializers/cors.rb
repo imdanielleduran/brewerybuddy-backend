@@ -14,12 +14,17 @@
 #       methods: [:get, :post, :put, :patch, :delete, :options, :head]
 #   end
 # end
+# config/initializers/cors.rb
+allowed = ENV.fetch("FRONTEND_ORIGINS", "http://localhost:5173,http://localhost:3001")
+list = allowed.split(",").map(&:strip)
+
 Rails.application.config.middleware.insert_before 0, Rack::Cors do
   allow do
-    origins /localhost:\d+/, 'http://localhost:3000'
-    resource '*',
+    origins(*list)  # <= splat the array here
+    resource "*",
       headers: :any,
-      expose: ['Authorization'],
-      methods: %i[get post put patch delete options head]
+      methods: [:get, :post, :put, :patch, :delete, :options, :head],
+      expose:  ["Authorization"],
+      max_age: 86400
   end
 end
