@@ -41,7 +41,7 @@ group :development, :test do
 end
 
 # Dev & Test
-gem "rspec-rails", "~> 6.0", group: [:development, :test]
+gem "rspec-rails", "~> 8.0", group: [:development, :test]
 gem "factory_bot_rails", group: [:development, :test]
 gem "faker", group: [:development, :test]
 gem "pry-rails", group: [:development, :test]
