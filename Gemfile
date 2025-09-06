@@ -57,3 +57,5 @@ gem "oj"
 # Auth
 gem "devise"
 gem "devise-jwt"
+
+gem "http"

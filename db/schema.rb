@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_09_05_044554) do
+ActiveRecord::Schema[7.2].define(version: 2025_09_06_053631) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -32,7 +32,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_09_05_044554) do
   end
 
   create_table "breweries", force: :cascade do |t|
-    t.bigint "owner_id", null: false
+    t.bigint "owner_id"
     t.string "name", null: false
     t.text "about"
     t.integer "likes_count", default: 0, null: false
@@ -41,6 +41,19 @@ ActiveRecord::Schema[7.2].define(version: 2025_09_05_044554) do
     t.integer "comments_count", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "external_source", default: "open_brewery_db", null: false
+    t.string "external_id"
+    t.string "phone"
+    t.string "website_url"
+    t.string "brewery_type"
+    t.string "street"
+    t.string "city"
+    t.string "region"
+    t.string "postal_code"
+    t.string "country"
+    t.decimal "lat", precision: 10, scale: 6
+    t.decimal "lng", precision: 10, scale: 6
+    t.index ["external_source", "external_id"], name: "idx_breweries_source_id", unique: true
     t.index ["owner_id"], name: "index_breweries_on_owner_id"
   end
 
