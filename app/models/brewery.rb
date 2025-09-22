@@ -1,21 +1,19 @@
+# app/models/brewery.rb
 class Brewery < ApplicationRecord
-  # An owner is optional (you already migrated this)
-  belongs_to :owner, class_name: "User", optional: true
+  has_many :beers, dependent: :destroy
 
-  has_many :beers, dependent: :nullify
-  has_many :menus, dependent: :destroy # if/when you add Menu
+  has_many :ratings,   as: :target,      dependent: :destroy
+  has_many :favorites, as: :favoritable, dependent: :destroy  
+  has_many :favorites, as: :target,      dependent: :destroy   
+  has_many :likes,     as: :likeable,    dependent: :destroy
+  has_many :comments,  as: :commentable, dependent: :destroy
 
-  # Basic validations
-  validates :name, presence: true
-  validates :external_source, presence: true
-  # external_id can be nil for “local” breweries, but if present with source, it must be unique (index enforces too)
-  validates :external_id, uniqueness: { scope: :external_source }, allow_nil: true
+  def ratings_summary
+    stat = ratings.select("COUNT(*) AS c, AVG(score)::float AS avg").take
+    { count: (stat&.c || 0).to_i, average: ((stat&.avg || 0.0).round(2)) }
+  end
 
-  # Convenience scopes
-  scope :local_only,    -> { where(external_id: nil) }
-  scope :imported_only, -> { where.not(external_id: nil) }
-
-  def imported?
-    external_id.present?
+  def address_one_line
+    [street, city, region, postal_code].compact.join(", ")
   end
 end
